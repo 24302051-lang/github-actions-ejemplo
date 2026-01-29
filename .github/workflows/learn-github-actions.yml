@@ -1,1 +1,17 @@
+name: learn-github-actions
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  check-bats-version:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Bats
+        run: sudo apt-get install -y bats
+      - name: Verificar versión de Bats
+        run: bats -v
 
